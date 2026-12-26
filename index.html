@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JD's Online Shopping Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🛒 JD's QuickCart</h1>
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main class="container">
+    <div class="filters" id="filters"></div>
+    <div class="products" id="product-list"></div>
+  </main>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Total:</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Payment Modal -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Checkout Payment</h3>
+        <button class="close-btn" onclick="closePaymentModal()">✕</button>
+      </div>
+      <p class="modal-total">Amount to Pay: <strong id="modal-total">₹0</strong></p>
+
+      <!-- Step 1: Online vs COD -->
+      <div id="step-main-payment">
+        <p class="step-label">Select Payment Method:</p>
+        <button class="pay-option-btn" onclick="completeOrder('Cash on Delivery')">
+          💵 Cash on Delivery (COD)
+        </button>
+        <button class="pay-option-btn online-btn" onclick="showOnlineOptions()">
+          💳 Online Payment
+        </button>
+      </div>
+
+      <!-- Step 2: Bank Transfer vs Payment Apps -->
+      <div id="step-online-options" class="hidden">
+        <p class="step-label">Choose Online Payment Option:</p>
+        <button class="pay-option-btn" onclick="showBankTransfer()">
+          1. Bank Transfer
+        </button>
+        <button class="pay-option-btn" onclick="showQRPayment()">
+          2. Online Payment Apps (UPI / QR)
+        </button>
+        <button class="back-btn" onclick="backToMainPayment()">← Back</button>
+      </div>
+
+      <!-- Step 3A: Bank Transfer Details -->
+      <div id="step-bank-transfer" class="hidden">
+        <p class="step-label">Transfer the amount to this account number:</p>
+        <div class="info-box">
+          <span>Account Number</span>
+          <strong class="account-num">123456789</strong>
+        </div>
+        <button class="checkout-btn" onclick="completeOrder('Bank Transfer')">
+          I Have Paid — Complete Order
+        </button>
+        <button class="back-btn" onclick="showOnlineOptions()">← Back</button>
+      </div>
+
+      <!-- Step 3B: QR Code Details -->
+      <div id="step-qr-payment" class="hidden">
+        <p class="step-label">Scan this QR code using any payment app:</p>
+        <div class="qr-box">
+          <img id="qr-image" src="" alt="Payment QR Code" />
+        </div>
+        <button class="checkout-btn" onclick="completeOrder('Online Payment App (QR)')">
+          I Have Paid — Complete Order
+        </button>
+        <button class="back-btn" onclick="showOnlineOptions()">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
